@@ -1,0 +1,30 @@
+# Node / frontend
+node_modules/
+dist/
+dev-dist/
+.eslintcache
+.vscode/
+
+# Python / backend
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Databases / local storage
+sevasaathi.db
+sevasaathi.db-journal
+.env
+
+# System / logs
+.gemini/
+.agents/
+logs/
+*.log
+.system_generated/

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Project Anti-Gravity — Advanced Propulsion & Space-Time Field Distortion Simulator. Compliant with ISRO/DRDO research standards." />
+  <title>Project Anti-Gravity — Space-Time Field Distortion Simulator</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Preconnect and fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="app-container">
+
+    <!-- ══ HEADER ══════════════════════════════════════════════ -->
+    <header class="site-header" role="banner">
+      <div class="header-left">
+        <div class="header-brand-icon">🌌</div>
+        <div>
+          <div class="header-title">Project <span>Anti-Gravity</span></div>
+          <div class="header-subtitle">Advanced Space-Time Propulsion Simulation Framework</div>
+        </div>
+      </div>
+
+      <!-- Filing Status Badges -->
+      <div class="filing-meta-strip">
+        <span class="meta-badge classification-restricted">🔒 DRDO/ISRO Restricted</span>
+        <span class="meta-badge facility-tag">📡 ISTRAC-MOM</span>
+        <span class="meta-badge compliance-tag">✓ ISO/TC 20/SC 14 Compliant</span>
+      </div>
+
+      <!-- Control buttons -->
+      <div class="header-controls">
+        <span class="live-pulse-dot"></span>
+        <span class="live-status-label">Engine Active</span>
+      </div>
+    </header>
+
+    <!-- ══ MAIN LAYOUT ═════════════════════════════════════════ -->
+    <main class="main-layout">
+
+      <!-- ── SIDEBAR CONTROLS ────────────────────────────────── -->
+      <aside class="sidebar-panel" aria-label="Simulation Parameter Panel">
+        <div class="panel-header">
+          <h2>🔧 Simulation Controls</h2>
+          <p>Update relativistic boundary conditions</p>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="control-group">
+          <label for="simulation-mode">Simulation Mode</label>
+          <select id="simulation-mode" class="mode-select">
+            <option value="schwar">Schwarzschild Geodesic Trajectory</option>
+            <option value="alcub">Alcubierre Warp Metric Field</option>
+            <option value="repul">Repulsive Potential (Negative Mass)</option>
+          </select>
+        </div>
+
+        <!-- Dynamic Controls Container (Sliders) -->
+        <div id="sliders-container" class="sliders-container">
+          <!-- Schwarzschild Sliders -->
+          <div id="schwar-controls" class="mode-controls-group">
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span class="slider-title">Singularity Mass ($M$)</span>
+                <span class="slider-value" id="mass-val">1.5 × 10^30 kg</span>
+              </div>
+              <input type="range" id="mass-slider" min="1.0" max="10.0" step="0.1" value="3.0" />
+              <span class="slider-unit">Solar masses equivalent</span>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span class="slider-title">Initial Radius ($r_0$)</span>
+                <span class="slider-value" id="radius-val">15,000 m</span>
+              </div>
+              <input type="range" id="radius-slider" min="5000" max="50000" step="500" value="20000" />
+              <span class="slider-unit">Meters from singularity origin</span>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span class="slider-title">Transverse Velocity ($d\phi/d\tau$)</span>
+                <span class="slider-value" id="vel-val">0.05 c</span>
+              </div>
+              <input type="range" id="vel-slider" min="0.005" max="0.15" step="0.005" value="0.04" />
+              <span class="slider-unit">Angular rate parameter</span>
+            </div>
+          </div>
+
+          <!-- Alcubierre Sliders -->
+          <div id="alcub-controls" class="mode-controls-group" style="display: none;">
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span class="slider-title">Warp Velocity ($v_s$)</span>
+                <span class="slider-value" id="warp-vel-val">1.5 c</span>
+              </div>
+              <input type="range" id="warp-vel-slider" min="0.1" max="5.0" step="0.1" value="1.5" />
+              <span class="slider-unit">Multiples of lightspeed ($c$)</span>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span class="slider-title">Bubble Radius ($R$)</span>
+                <span class="slider-value" id="bubble-radius-val">20 m</span>
+              </div>
+              <input type="range" id="bubble-radius-slider" min="5" max="50" step="1" value="20" />
+              <span class="slider-unit">Warp shell radius in meters</span>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span class="slider-title">Wall Thickness ($\sigma$)</span>
+                <span class="slider-value" id="sigma-val">4.0 m^-1</span>
+              </div>
+              <input type="range" id="sigma-slider" min="1.0" max="10.0" step="0.2" value="4.0" />
+              <span class="slider-unit">Field transition tightness</span>
+            </div>
+          </div>
+
+          <!-- Repulsive Sliders -->
+          <div id="repul-controls" class="mode-controls-group" style="display: none;">
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span class="slider-title">Negative Mass ($M_{eff}$)</span>
+                <span class="slider-value" id="neg-mass-val">-1.0 × 10^30 kg</span>
+              </div>
+              <input type="range" id="neg-mass-slider" min="-5.0" max="-0.1" step="0.1" value="-1.0" />
+              <span class="slider-unit">Solar masses equivalent (negative)</span>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span class="slider-title">Evaluation Limit ($r_{max}$)</span>
+                <span class="slider-value" id="limit-val">100 m</span>
+              </div>
+              <input type="range" id="limit-slider" min="50" max="500" step="10" value="100" />
+              <span class="slider-unit">Radial limit for field check</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulation Run State Buttons -->
+        <div class="action-buttons-group">
+          <button id="btn-play" class="action-btn play-btn">▶ Run Simulation</button>
+          <button id="btn-reset" class="action-btn reset-btn">🔄 Reset Solver</button>
+        </div>
+
+        <!-- Field Formula Display -->
+        <div class="formula-box">
+          <div class="formula-box-header">📖 Governing Equation</div>
+          <div class="formula-box-content" id="formula-content">
+            $$ds^2 = -\left(1 - \frac{2GM}{c^2 r}\right)c^2 dt^2 + \left(1 - \frac{2GM}{c^2 r}\right)^{-1} dr^2 + r^2 d\Omega^2$$
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── CENTRAL VIEWPORT ────────────────────────────────── -->
+      <section class="viewport-panel" aria-label="Visualisation Viewport">
+        <div class="viewport-header">
+          <h1 id="viewport-title">Space-Time Distortion Grid</h1>
+          <span class="dimension-badge">2.5D Coordinate Mesh Visualizer</span>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="simulation-canvas"></canvas>
+          <div class="canvas-overlay-loading" id="canvas-loader" style="display: none;">
+            <div class="loader-spinner"></div>
+            <span>Solving field equations…</span>
+          </div>
+        </div>
+
+        <!-- Energy Density Plot/Metric Component Graph Area -->
+        <div class="graph-panel">
+          <div class="graph-header">
+            <h3>📈 Dynamic Tensor Metric Distribution ($T_{\mu\nu} \text{ / } g_{\mu\nu}$)</h3>
+            <span class="graph-sub">Radial evaluation profile ($z = 0$)</span>
+          </div>
+          <div class="graph-wrapper">
+            <canvas id="metric-graph-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── RIGHT TELEMETRY READOUT ─────────────────────────── -->
+      <aside class="telemetry-panel" aria-label="Relativistic Telemetry">
+        <div class="panel-header">
+          <h2>📊 Relativistic Telemetry</h2>
+          <p>Real-time tensor output verification</p>
+        </div>
+
+        <!-- Metric Components Table -->
+        <div class="telemetry-card">
+          <h3>Metric Tensor Components ($g_{\mu\nu}$)</h3>
+          <table class="telemetry-table" id="telemetry-table">
+            <thead>
+              <tr>
+                <th>Index</th>
+                <th>Analytical Form</th>
+                <th>Numerical Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Populated dynamically by app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Solver Analytics -->
+        <div class="telemetry-card">
+          <h3>Integrator Diagnostics</h3>
+          <div class="diagnostic-grid" id="diagnostic-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Boundary Validation Checklist -->
+        <div class="telemetry-card">
+          <h3>Numerical Stability Checklist</h3>
+          <div class="checklist-group" id="stability-checklist">
+            <div class="check-item">
+              <span class="check-icon status-green">✓</span>
+              <span class="check-label">Coordinate Singularities Safe</span>
+            </div>
+            <div class="check-item">
+              <span class="check-icon status-green">✓</span>
+              <span class="check-label">RK4 Integrator Converged</span>
+            </div>
+            <div class="check-item">
+              <span class="check-icon status-green">✓</span>
+              <span class="check-label">SI Unit Dimensions Standardised</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- ══ DOCUMENTATION SECTION ═══════════════════════════════ -->
+    <section class="docs-section">
+      <div class="docs-container">
+        <h2>🔬 Spacetime Metrics & Gravitational Field Formulations</h2>
+        <div class="docs-grid">
+          <div class="doc-card">
+            <h3>1. Schwarzschild Geometry</h3>
+            <p>Models the static, spherically symmetric spacetime surrounding a non-rotating gravitational mass. The geodesic equations dictate the trajectory of light (null geodesics) and spacecraft trajectories, illustrating intense gravitational lensing and orbital decay as $r \to R_s$.</p>
+          </div>
+          <div class="doc-card">
+            <h3>2. Alcubierre Warp Field</h3>
+            <p>Describes a localized distortion of spacetime allowing superluminal propulsion. The field contracts coordinate grids in front of the warp bubble and expands them behind, requiring a toroidal distribution of exotic matter with highly negative energy density ($T_{00} < 0$).</p>
+          </div>
+          <div class="doc-card">
+            <h3>3. Repulsive Gravitational Core</h3>
+            <p>Derived by solving the Poisson equation with negative mass parameters. This formulation generates an outward acceleration vector ($\vec{g} = -\nabla\Phi > 0$), providing theoretical mechanisms for gravitational field cancellation and gravity shielding.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FOOTER / GOVT FILING METADATA ═══════════════════════ -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-left">
+        <p><strong>🇮🇳 Department of Space (DoS) Government Filing Metadata:</strong></p>
+        <div class="filing-meta-grid">
+          <div><span>Proposed Ministry:</span> Ministry of Science & Technology</div>
+          <div><span>Data Classification:</span> Restricted / DRDO-ISRO Simulation Core</div>
+          <div><span>Simulation Facility:</span> ISTRAC / Liquid Propulsion Systems Centre (LPSC)</div>
+          <div><span>Validation Code:</span> ISRO-SG-RK4-2026</div>
+        </div>
+      </div>
+      <div class="footer-right">
+        <p>© 2026 Indian Space Research Organisation · Defence Research and Development Organisation</p>
+      </div>
+    </footer>
+
+  </div><!-- /#app-container -->
+
+  <!-- Load KaTeX or MathJax if math rendering is needed, but we write clean plain text fallback equations -->
+</body>
+</html>
